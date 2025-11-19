@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - CarShare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-car"></i> CarShare
+                </a>
+                <div class="nav-links">
+                    <a href="browse.html">Browse Cars</a>
+                    <a href="how-it-works.html">How it Works</a>
+                    <a href="host-dashboard.html">Become a Host</a>
+                    <div class="nav-auth">
+                        <a href="login.html" class="btn-text" id="loginBtn">Log In</a>
+                        <a href="signup.html" class="btn-primary" id="signupBtn">Sign Up</a>
+                        <div class="user-menu" id="userMenu" style="display: none;">
+                            <button class="user-avatar" id="userAvatar">
+                                <i class="fas fa-user-circle"></i>
+                            </button>
+                            <div class="dropdown-menu" id="dropdownMenu">
+                                <a href="guest-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                                <a href="host-dashboard.html"><i class="fas fa-car"></i> My Vehicles</a>
+                                <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                                <a href="messages.html"><i class="fas fa-envelope"></i> Messages</a>
+                                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Car Detail Content -->
+    <section class="car-detail">
+        <div class="container">
+            <a href="browse.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to search</a>
+            
+            <div class="detail-layout">
+                <!-- Left Column -->
+                <div class="detail-main">
+                    <!-- Image Gallery -->
+                    <div class="image-gallery">
+                        <div class="main-image">
+                            <img id="mainImage" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800" alt="Car">
+                            <button class="favorite-btn" onclick="toggleFavorite()">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="thumbnail-grid" id="thumbnailGrid">
+                            <!-- Thumbnails will be loaded by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Car Title & Info -->
+                    <div class="car-header">
+                        <div>
+                            <h1 id="carTitle">2023 Tesla Model 3</h1>
+                            <div class="car-meta">
+                                <span class="rating">
+                                    <i class="fas fa-star"></i> <strong id="carRating">4.9</strong> (<span id="tripCount">127</span> trips)
+                                </span>
+                                <span class="location">
+                                    <i class="fas fa-map-marker-alt"></i> <span id="carLocation">London, UK</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="instant-booking-badge" id="instantBadge">
+                            <i class="fas fa-bolt"></i> Instant Booking
+                        </div>
+                    </div>
+
+                    <!-- Specifications -->
+                    <div class="car-specs">
+                        <div class="spec-item">
+                            <i class="fas fa-cog"></i>
+                            <div>
+                                <span class="spec-label">Transmission</span>
+                                <span class="spec-value" id="transmission">Automatic</span>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-gas-pump"></i>
+                            <div>
+                                <span class="spec-label">Fuel Type</span>
+                                <span class="spec-value" id="fuelType">Electric</span>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <span class="spec-label">Seats</span>
+                                <span class="spec-value" id="seats">5</span>
+                            </div>
+                        </div>
+                        <div class="spec-item">
+                            <i class="fas fa-door-open"></i>
+                            <div>
+                                <span class="spec-label">Doors</span>
+                                <span class="spec-value" id="doors">4</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="section-block">
+                        <h2>Description</h2>
+                        <p id="carDescription">
+                            Experience the future of driving with this pristine 2023 Tesla Model 3. This electric sedan combines cutting-edge technology with sustainable transportation. Perfect for city driving and longer trips alike, with autopilot capabilities and an impressive range.
+                        </p>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="section-block">
+                        <h2>Features & Amenities</h2>
+                        <div class="features-grid" id="featuresGrid">
+                            <!-- Features will be loaded by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Host Information -->
+                    <div class="section-block">
+                        <h2>Hosted by</h2>
+                        <div class="host-card">
+                            <img src="https://i.pravatar.cc/80?img=1" alt="Host" class="host-avatar">
+                            <div class="host-info">
+                                <h3 id="hostName">Sarah Johnson</h3>
+                                <div class="host-meta">
+                                    <span><i class="fas fa-star"></i> 4.95 rating</span>
+                                    <span><i class="fas fa-car"></i> 3 vehicles</span>
+                                    <span><i class="fas fa-calendar"></i> Joined 2022</span>
+                                </div>
+                                <p id="hostBio">Superhost · Typically responds within an hour</p>
+                            </div>
+                            <button class="btn-secondary" onclick="openMessageModal()">
+                                <i class="fas fa-envelope"></i> Message Host
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Guidelines -->
+                    <div class="section-block">
+                        <h2>Rental Guidelines</h2>
+                        <div class="guidelines">
+                            <div class="guideline-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <strong>Minimum age:</strong> 25 years old
+                                </div>
+                            </div>
+                            <div class="guideline-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <strong>Mileage limit:</strong> 200 miles per day
+                                </div>
+                            </div>
+                            <div class="guideline-item">
+                                <i class="fas fa-ban"></i>
+                                <div>
+                                    <strong>No smoking</strong> in the vehicle
+                                </div>
+                            </div>
+                            <div class="guideline-item">
+                                <i class="fas fa-ban"></i>
+                                <div>
+                                    <strong>No pets allowed</strong> without prior approval
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reviews -->
+                    <div class="section-block">
+                        <h2>Reviews (<span id="reviewCount">45</span>)</h2>
+                        <div class="reviews-summary">
+                            <div class="summary-score">
+                                <div class="score-big">4.9</div>
+                                <div class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                            <div class="summary-bars">
+                                <div class="bar-row">
+                                    <span>Cleanliness</span>
+                                    <div class="bar"><div class="bar-fill" style="width: 98%"></div></div>
+                                    <span>4.9</span>
+                                </div>
+                                <div class="bar-row">
+                                    <span>Communication</span>
+                                    <div class="bar"><div class="bar-fill" style="width: 96%"></div></div>
+                                    <span>4.8</span>
+                                </div>
+                                <div class="bar-row">
+                                    <span>Convenience</span>
+                                    <div class="bar"><div class="bar-fill" style="width: 94%"></div></div>
+                                    <span>4.7</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="reviews-list" id="reviewsList">
+                            <!-- Reviews will be loaded by JavaScript -->
+                        </div>
+                        <button class="btn-text" onclick="loadMoreReviews()">Show all reviews</button>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="section-block">
+                        <h2>Pickup & Return Location</h2>
+                        <p class="location-text"><i class="fas fa-map-marker-alt"></i> Central London, UK</p>
+                        <div class="map-placeholder">
+                            <i class="fas fa-map"></i>
+                            <p>Map view available upon booking</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column - Booking Widget -->
+                <div class="booking-sidebar">
+                    <div class="booking-card sticky">
+                        <div class="price-header">
+                            <div class="price">
+                                <span class="price-amount">£<span id="pricePerDay">85</span></span>
+                                <span class="price-period">/day</span>
+                            </div>
+                        </div>
+
+                        <div class="booking-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Trip Start</label>
+                                    <input type="date" id="bookingStartDate" onchange="calculatePrice()">
+                                    <input type="time" id="bookingStartTime" value="10:00">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Trip End</label>
+                                    <input type="date" id="bookingEndDate" onchange="calculatePrice()">
+                                    <input type="time" id="bookingEndTime" value="10:00">
+                                </div>
+                            </div>
+
+                            <div class="price-breakdown" id="priceBreakdown">
+                                <div class="breakdown-row">
+                                    <span>£85 × <span id="numDays">1</span> day</span>
+                                    <span>£<span id="subtotal">85</span></span>
+                                </div>
+                                <div class="breakdown-row">
+                                    <span>Service fee</span>
+                                    <span>£<span id="serviceFee">9</span></span>
+                                </div>
+                                <div class="breakdown-row total">
+                                    <strong>Total</strong>
+                                    <strong>£<span id="totalPrice">94</span></strong>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary btn-block btn-lg" onclick="initiateBooking()">
+                                Continue to Booking
+                            </button>
+
+                            <p class="note">You won't be charged yet</p>
+
+                            <div class="protection-info">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <strong>Protection plans available</strong>
+                                    <small>Choose your coverage level at checkout</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Learn More</h4>
+                    <a href="how-it-works.html">How it Works</a>
+                    <a href="#">Trust & Safety</a>
+                    <a href="#">Insurance</a>
+                    <a href="#">Help Center</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Rent</h4>
+                    <a href="browse.html">Browse Cars</a>
+                    <a href="#">Popular Cities</a>
+                    <a href="#">Airport Rentals</a>
+                    <a href="#">Business Travel</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Host</h4>
+                    <a href="host-dashboard.html">List Your Car</a>
+                    <a href="#">Host Resources</a>
+                    <a href="#">Earnings Calculator</a>
+                    <a href="#">Host Protection</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CarShare. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/car-detail.js"></script>
+</body>
+</html>

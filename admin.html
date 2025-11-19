@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - CarShare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar admin-nav">
+        <div class="container">
+            <div class="nav-content">
+                <a href="admin.html" class="logo">
+                    <i class="fas fa-shield-alt"></i> CarShare Admin
+                </a>
+                <div class="nav-links">
+                    <div class="user-menu">
+                        <button class="user-avatar">
+                            <i class="fas fa-user-circle"></i> Admin
+                        </button>
+                        <div class="dropdown-menu">
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard -->
+    <section class="admin-section">
+        <div class="container-fluid">
+            <div class="admin-layout">
+                <!-- Sidebar -->
+                <aside class="admin-sidebar">
+                    <nav class="admin-nav-menu">
+                        <a href="#dashboard" class="nav-item active" onclick="showSection('dashboard')">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                        <a href="#users" class="nav-item" onclick="showSection('users')">
+                            <i class="fas fa-users"></i> Users
+                        </a>
+                        <a href="#vehicles" class="nav-item" onclick="showSection('vehicles')">
+                            <i class="fas fa-car"></i> Vehicles
+                        </a>
+                        <a href="#bookings" class="nav-item" onclick="showSection('bookings')">
+                            <i class="fas fa-calendar-check"></i> Bookings
+                        </a>
+                        <a href="#revenue" class="nav-item" onclick="showSection('revenue')">
+                            <i class="fas fa-pound-sign"></i> Revenue
+                        </a>
+                        <a href="#disputes" class="nav-item" onclick="showSection('disputes')">
+                            <i class="fas fa-exclamation-triangle"></i> Disputes
+                            <span class="badge">5</span>
+                        </a>
+                        <a href="#settings" class="nav-item" onclick="showSection('settings')">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="admin-main">
+                    <!-- Dashboard Section -->
+                    <div id="dashboardSection" class="admin-section-content active">
+                        <h1>Platform Overview</h1>
+                        
+                        <!-- Stats Grid -->
+                        <div class="admin-stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon primary">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>12,458</h3>
+                                    <p>Total Users</p>
+                                    <span class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i> 8.2% this month
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon success">
+                                    <i class="fas fa-car"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>3,247</h3>
+                                    <p>Listed Vehicles</p>
+                                    <span class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i> 12% this month
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon warning">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>8,923</h3>
+                                    <p>Active Bookings</p>
+                                    <span class="stat-change">245 pending approval</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon info">
+                                    <i class="fas fa-pound-sign"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3>£284,920</h3>
+                                    <p>Monthly Revenue</p>
+                                    <span class="stat-change positive">
+                                        <i class="fas fa-arrow-up"></i> 15.3% this month
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts -->
+                        <div class="charts-grid">
+                            <div class="chart-card">
+                                <h3>Revenue Overview</h3>
+                                <canvas id="revenueChart" style="height: 300px;"></canvas>
+                            </div>
+                            <div class="chart-card">
+                                <h3>Bookings by Category</h3>
+                                <canvas id="categoryChart" style="height: 300px;"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="section-block">
+                            <h2>Recent Activity</h2>
+                            <div class="activity-list" id="recentActivity">
+                                <!-- Activity items will be loaded by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Users Section -->
+                    <div id="usersSection" class="admin-section-content">
+                        <div class="section-header">
+                            <h1>User Management</h1>
+                            <div class="header-actions">
+                                <input type="text" id="userSearch" placeholder="Search users..." class="search-input">
+                                <select id="userFilter" class="filter-select">
+                                    <option value="all">All Users</option>
+                                    <option value="guest">Guests</option>
+                                    <option value="host">Hosts</option>
+                                    <option value="admin">Admins</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="data-table-container">
+                            <table class="data-table" id="usersTable">
+                                <thead>
+                                    <tr>
+                                        <th>User ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Joined</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <!-- Users will be loaded by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Vehicles Section -->
+                    <div id="vehiclesSection" class="admin-section-content">
+                        <div class="section-header">
+                            <h1>Vehicle Management</h1>
+                            <div class="header-actions">
+                                <input type="text" id="vehicleSearch" placeholder="Search vehicles..." class="search-input">
+                                <select id="vehicleFilter" class="filter-select">
+                                    <option value="all">All Vehicles</option>
+                                    <option value="pending">Pending Approval</option>
+                                    <option value="approved">Approved</option>
+                                    <option value="rejected">Rejected</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="data-table-container">
+                            <table class="data-table" id="vehiclesTable">
+                                <thead>
+                                    <tr>
+                                        <th>Vehicle ID</th>
+                                        <th>Make/Model</th>
+                                        <th>Year</th>
+                                        <th>Owner</th>
+                                        <th>Daily Rate</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="vehiclesTableBody">
+                                    <!-- Vehicles will be loaded by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Bookings Section -->
+                    <div id="bookingsSection" class="admin-section-content">
+                        <div class="section-header">
+                            <h1>Booking Management</h1>
+                            <div class="header-actions">
+                                <input type="text" id="bookingSearch" placeholder="Search bookings..." class="search-input">
+                                <select id="bookingFilter" class="filter-select">
+                                    <option value="all">All Bookings</option>
+                                    <option value="upcoming">Upcoming</option>
+                                    <option value="active">Active</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="data-table-container">
+                            <table class="data-table" id="bookingsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Guest</th>
+                                        <th>Vehicle</th>
+                                        <th>Dates</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookingsTableBody">
+                                    <!-- Bookings will be loaded by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Revenue Section -->
+                    <div id="revenueSection" class="admin-section-content">
+                        <h1>Revenue Analytics</h1>
+                        
+                        <div class="revenue-stats">
+                            <div class="stat-card">
+                                <h3>£284,920</h3>
+                                <p>This Month</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>£2,847,200</h3>
+                                <p>This Year</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>£42,738</h3>
+                                <p>Platform Commission</p>
+                            </div>
+                            <div class="stat-card">
+                                <h3>£242,182</h3>
+                                <p>Host Earnings</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <h3>Monthly Revenue Trend</h3>
+                            <canvas id="monthlyRevenueChart" style="height: 400px;"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Disputes Section -->
+                    <div id="disputesSection" class="admin-section-content">
+                        <h1>Dispute Management</h1>
+                        
+                        <div class="disputes-list" id="disputesList">
+                            <!-- Disputes will be loaded by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Settings Section -->
+                    <div id="settingsSection" class="admin-section-content">
+                        <h1>Platform Settings</h1>
+                        
+                        <div class="settings-grid">
+                            <div class="settings-card">
+                                <h3>Commission Rates</h3>
+                                <div class="form-group">
+                                    <label>Host Commission (%)</label>
+                                    <input type="number" value="15" min="0" max="50">
+                                </div>
+                                <div class="form-group">
+                                    <label>Guest Service Fee (%)</label>
+                                    <input type="number" value="10" min="0" max="30">
+                                </div>
+                                <button class="btn-primary">Save Changes</button>
+                            </div>
+
+                            <div class="settings-card">
+                                <h3>Payment Settings</h3>
+                                <div class="form-group">
+                                    <label>Payment Provider</label>
+                                    <select>
+                                        <option>Stripe</option>
+                                        <option>PayPal</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Currency</label>
+                                    <select>
+                                        <option>GBP (£)</option>
+                                        <option>USD ($)</option>
+                                        <option>EUR (€)</option>
+                                    </select>
+                                </div>
+                                <button class="btn-primary">Save Changes</button>
+                            </div>
+
+                            <div class="settings-card">
+                                <h3>Platform Policies</h3>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked> Require driver's license verification
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" checked> Enable instant booking
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox"> Allow international rentals
+                                </label>
+                                <button class="btn-primary">Save Changes</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

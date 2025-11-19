@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarShare - Peer-to-Peer Car Rental Marketplace</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-car"></i> CarShare
+                </a>
+                <div class="nav-links">
+                    <a href="browse.html">Browse Cars</a>
+                    <a href="how-it-works.html">How it Works</a>
+                    <a href="host-dashboard.html">Become a Host</a>
+                    <div class="nav-auth">
+                        <a href="login.html" class="btn-text" id="loginBtn">Log In</a>
+                        <a href="signup.html" class="btn-primary" id="signupBtn">Sign Up</a>
+                        <div class="user-menu" id="userMenu" style="display: none;">
+                            <button class="user-avatar" id="userAvatar">
+                                <i class="fas fa-user-circle"></i>
+                            </button>
+                            <div class="dropdown-menu" id="dropdownMenu">
+                                <a href="guest-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                                <a href="host-dashboard.html"><i class="fas fa-car"></i> My Vehicles</a>
+                                <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                                <a href="messages.html"><i class="fas fa-envelope"></i> Messages</a>
+                                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="container">
+                <h1 class="hero-title">Find the perfect car for your next adventure</h1>
+                <p class="hero-subtitle">Rent unique cars from trusted local hosts in over 5,000 cities worldwide</p>
+                
+                <!-- Search Form -->
+                <div class="search-box">
+                    <div class="search-field">
+                        <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                        <input type="text" id="searchLocation" placeholder="Where do you want to go?">
+                    </div>
+                    <div class="search-field">
+                        <label><i class="fas fa-calendar"></i> From</label>
+                        <input type="date" id="searchStartDate">
+                    </div>
+                    <div class="search-field">
+                        <label><i class="fas fa-calendar"></i> Until</label>
+                        <input type="date" id="searchEndDate">
+                    </div>
+                    <button class="btn-search" onclick="performSearch()">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Categories -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Browse by category</h2>
+            <div class="category-grid">
+                <a href="browse.html?category=suv" class="category-card">
+                    <i class="fas fa-truck-pickup"></i>
+                    <h3>SUVs</h3>
+                    <p>Perfect for families</p>
+                </a>
+                <a href="browse.html?category=luxury" class="category-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>Luxury</h3>
+                    <p>Arrive in style</p>
+                </a>
+                <a href="browse.html?category=electric" class="category-card">
+                    <i class="fas fa-charging-station"></i>
+                    <h3>Electric</h3>
+                    <p>Eco-friendly rides</p>
+                </a>
+                <a href="browse.html?category=sports" class="category-card">
+                    <i class="fas fa-flag-checkered"></i>
+                    <h3>Sports Cars</h3>
+                    <p>Thrilling experiences</p>
+                </a>
+                <a href="browse.html?category=van" class="category-card">
+                    <i class="fas fa-shuttle-van"></i>
+                    <h3>Vans & Minivans</h3>
+                    <p>Room for everyone</p>
+                </a>
+                <a href="browse.html?category=classic" class="category-card">
+                    <i class="fas fa-car-side"></i>
+                    <h3>Classic Cars</h3>
+                    <p>Vintage charm</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Cars -->
+    <section class="featured-cars">
+        <div class="container">
+            <h2 class="section-title">Featured vehicles</h2>
+            <div class="cars-grid" id="featuredCars">
+                <!-- Cars will be loaded by JavaScript -->
+            </div>
+            <div class="text-center">
+                <a href="browse.html" class="btn-secondary">View All Cars</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">How CarShare works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Find the perfect car</h3>
+                    <p>Search from thousands of cars in your area. Filter by make, model, features, and price.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Book it instantly</h3>
+                    <p>Reserve your car with instant booking or send a request to the host. No waiting in line.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>Pick up and drive</h3>
+                    <p>Meet your host or use contactless check-in. Get the keys and hit the road!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Safety -->
+    <section class="trust-safety">
+        <div class="container">
+            <h2 class="section-title">Your safety is our priority</h2>
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Insurance Protection</h3>
+                    <p>Every trip includes liability insurance and your choice of protection plans.</p>
+                </div>
+                <div class="trust-card">
+                    <i class="fas fa-id-card"></i>
+                    <h3>Verified Profiles</h3>
+                    <p>All users verify their identity with driver's license and profile checks.</p>
+                </div>
+                <div class="trust-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Customer support and roadside assistance available around the clock.</p>
+                </div>
+                <div class="trust-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Trusted Reviews</h3>
+                    <p>Real reviews from real renters help you make informed decisions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become a Host CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Earn money sharing your car</h2>
+                <p>Turn your car into a money-making machine. Join thousands of hosts earning extra income.</p>
+                <a href="host-dashboard.html" class="btn-primary btn-lg">Become a Host</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Learn More</h4>
+                    <a href="how-it-works.html">How it Works</a>
+                    <a href="#">Trust & Safety</a>
+                    <a href="#">Insurance</a>
+                    <a href="#">Help Center</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Rent</h4>
+                    <a href="browse.html">Browse Cars</a>
+                    <a href="#">Popular Cities</a>
+                    <a href="#">Airport Rentals</a>
+                    <a href="#">Business Travel</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Host</h4>
+                    <a href="host-dashboard.html">List Your Car</a>
+                    <a href="#">Host Resources</a>
+                    <a href="#">Earnings Calculator</a>
+                    <a href="#">Host Protection</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CarShare. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

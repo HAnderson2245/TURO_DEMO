@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Booking - CarShare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-car"></i> CarShare
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Content -->
+    <section class="booking-section">
+        <div class="container">
+            <div class="booking-layout">
+                <!-- Left: Booking Form -->
+                <div class="booking-main">
+                    <h1>Complete your booking</h1>
+                    
+                    <!-- Progress Steps -->
+                    <div class="progress-steps">
+                        <div class="step active">
+                            <div class="step-number">1</div>
+                            <span>Protection Plan</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <span>Payment</span>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <span>Confirmation</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 1: Protection Plan -->
+                    <div id="step1" class="booking-step active">
+                        <div class="section-block">
+                            <h2>Choose your protection plan</h2>
+                            <p>Select the level of coverage that works best for you</p>
+                            
+                            <div class="protection-plans">
+                                <label class="plan-card">
+                                    <input type="radio" name="protection" value="minimum" checked>
+                                    <div class="plan-content">
+                                        <div class="plan-header">
+                                            <h3>Minimum</h3>
+                                            <div class="plan-price">£15/day</div>
+                                        </div>
+                                        <ul class="plan-features">
+                                            <li><i class="fas fa-check"></i> £2,000 damage excess</li>
+                                            <li><i class="fas fa-check"></i> Third-party liability</li>
+                                            <li><i class="fas fa-times"></i> Roadside assistance</li>
+                                        </ul>
+                                    </div>
+                                </label>
+
+                                <label class="plan-card recommended">
+                                    <div class="plan-badge">Most Popular</div>
+                                    <input type="radio" name="protection" value="standard">
+                                    <div class="plan-content">
+                                        <div class="plan-header">
+                                            <h3>Standard</h3>
+                                            <div class="plan-price">£25/day</div>
+                                        </div>
+                                        <ul class="plan-features">
+                                            <li><i class="fas fa-check"></i> £750 damage excess</li>
+                                            <li><i class="fas fa-check"></i> Third-party liability</li>
+                                            <li><i class="fas fa-check"></i> Roadside assistance</li>
+                                        </ul>
+                                    </div>
+                                </label>
+
+                                <label class="plan-card">
+                                    <input type="radio" name="protection" value="premier">
+                                    <div class="plan-content">
+                                        <div class="plan-header">
+                                            <h3>Premier</h3>
+                                            <div class="plan-price">£40/day</div>
+                                        </div>
+                                        <ul class="plan-features">
+                                            <li><i class="fas fa-check"></i> £0 damage excess</li>
+                                            <li><i class="fas fa-check"></i> Third-party liability</li>
+                                            <li><i class="fas fa-check"></i> 24/7 roadside assistance</li>
+                                            <li><i class="fas fa-check"></i> Trip interruption coverage</li>
+                                        </ul>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="section-block">
+                            <h2>Pickup & Return Details</h2>
+                            <div class="form-group">
+                                <label>Pickup Method</label>
+                                <select id="pickupMethod">
+                                    <option value="in-person">Meet host in person</option>
+                                    <option value="lockbox">Lockbox pickup</option>
+                                    <option value="remote">Remote unlock</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Special Requests (Optional)</label>
+                                <textarea id="specialRequests" rows="3" placeholder="Any special requests for the host?"></textarea>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary btn-lg" onclick="nextStep(2)">
+                            Continue to Payment <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Step 2: Payment -->
+                    <div id="step2" class="booking-step">
+                        <div class="section-block">
+                            <h2>Payment Information</h2>
+                            
+                            <div class="form-group">
+                                <label>Cardholder Name</label>
+                                <input type="text" id="cardName" placeholder="John Doe">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" id="cvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Billing Address</label>
+                                <input type="text" id="billingAddress" placeholder="Street address">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <input type="text" id="city" placeholder="London">
+                                </div>
+                                <div class="form-group">
+                                    <label>Postcode</label>
+                                    <input type="text" id="postcode" placeholder="SW1A 1AA">
+                                </div>
+                            </div>
+
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="saveCard"> Save card for future bookings
+                            </label>
+                        </div>
+
+                        <div class="section-block">
+                            <h2>Cancellation Policy</h2>
+                            <div class="policy-box">
+                                <i class="fas fa-info-circle"></i>
+                                <div>
+                                    <strong>Free cancellation up to 24 hours before pickup</strong>
+                                    <p>Cancel before 24 hours for a full refund. After that, 50% refund until pickup time.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="booking-actions">
+                            <button class="btn-secondary" onclick="prevStep(1)">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button class="btn-primary btn-lg" onclick="completeBooking()">
+                                Confirm & Pay <i class="fas fa-lock"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Confirmation -->
+                    <div id="step3" class="booking-step">
+                        <div class="confirmation-success">
+                            <div class="success-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h2>Booking Confirmed!</h2>
+                            <p>Your booking has been confirmed. Check your email for details.</p>
+                            
+                            <div class="booking-reference">
+                                <strong>Booking Reference:</strong> <span id="bookingRef">CS-2024-5832</span>
+                            </div>
+
+                            <div class="next-steps">
+                                <h3>What's Next?</h3>
+                                <div class="step-item">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <strong>Check your email</strong>
+                                        <p>We've sent confirmation and pickup details</p>
+                                    </div>
+                                </div>
+                                <div class="step-item">
+                                    <i class="fas fa-user"></i>
+                                    <div>
+                                        <strong>Host will contact you</strong>
+                                        <p>They'll confirm pickup arrangements</p>
+                                    </div>
+                                </div>
+                                <div class="step-item">
+                                    <i class="fas fa-key"></i>
+                                    <div>
+                                        <strong>Enjoy your trip!</strong>
+                                        <p>Pick up the car and hit the road</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="confirmation-actions">
+                                <a href="guest-dashboard.html" class="btn-primary">View My Trips</a>
+                                <a href="browse.html" class="btn-secondary">Browse More Cars</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Booking Summary -->
+                <div class="booking-sidebar">
+                    <div class="summary-card sticky">
+                        <h3>Booking Summary</h3>
+                        
+                        <div class="summary-car">
+                            <img id="summaryCarImage" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=300" alt="Car">
+                            <div>
+                                <h4 id="summaryCarName">2023 Tesla Model 3</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i> 4.9 (127 trips)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-details">
+                            <div class="detail-row">
+                                <i class="fas fa-calendar"></i>
+                                <div>
+                                    <strong>Pickup</strong>
+                                    <span id="summaryPickup">Dec 20, 2024 10:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <i class="fas fa-calendar"></i>
+                                <div>
+                                    <strong>Return</strong>
+                                    <span id="summaryReturn">Dec 25, 2024 10:00 AM</span>
+                                </div>
+                            </div>
+                            <div class="detail-row">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <strong>Location</strong>
+                                    <span id="summaryLocation">Central London, UK</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-pricing">
+                            <div class="pricing-row">
+                                <span>£85 × 5 days</span>
+                                <span>£425</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span>Protection plan</span>
+                                <span id="protectionCost">£75</span>
+                            </div>
+                            <div class="pricing-row">
+                                <span>Service fee</span>
+                                <span>£45</span>
+                            </div>
+                            <div class="pricing-row total">
+                                <strong>Total</strong>
+                                <strong id="summaryTotal">£545</strong>
+                            </div>
+                        </div>
+
+                        <div class="trust-badges">
+                            <div class="badge-item">
+                                <i class="fas fa-shield-alt"></i> Secure Payment
+                            </div>
+                            <div class="badge-item">
+                                <i class="fas fa-lock"></i> Protected Booking
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/booking.js"></script>
+</body>
+</html>

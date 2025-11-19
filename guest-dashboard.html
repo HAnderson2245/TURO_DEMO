@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Trips - CarShare</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-car"></i> CarShare
+                </a>
+                <div class="nav-links">
+                    <a href="browse.html">Browse Cars</a>
+                    <a href="how-it-works.html">How it Works</a>
+                    <a href="host-dashboard.html">Become a Host</a>
+                    <div class="nav-auth">
+                        <div class="user-menu" id="userMenu">
+                            <button class="user-avatar" id="userAvatar">
+                                <i class="fas fa-user-circle"></i>
+                            </button>
+                            <div class="dropdown-menu" id="dropdownMenu">
+                                <a href="guest-dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                                <a href="host-dashboard.html"><i class="fas fa-car"></i> My Vehicles</a>
+                                <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                                <a href="messages.html"><i class="fas fa-envelope"></i> Messages</a>
+                                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="dashboard-layout">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <nav class="dashboard-nav">
+                        <a href="guest-dashboard.html" class="nav-item active">
+                            <i class="fas fa-calendar-alt"></i> My Trips
+                        </a>
+                        <a href="favorites.html" class="nav-item">
+                            <i class="fas fa-heart"></i> Favorites
+                        </a>
+                        <a href="messages.html" class="nav-item">
+                            <i class="fas fa-envelope"></i> Messages
+                            <span class="badge">3</span>
+                        </a>
+                        <a href="profile.html" class="nav-item">
+                            <i class="fas fa-user"></i> Profile
+                        </a>
+                        <a href="payment-methods.html" class="nav-item">
+                            <i class="fas fa-credit-card"></i> Payment Methods
+                        </a>
+                        <a href="settings.html" class="nav-item">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="dashboard-main">
+                    <div class="dashboard-header">
+                        <h1>My Trips</h1>
+                        <a href="browse.html" class="btn-primary">
+                            <i class="fas fa-search"></i> Find a Car
+                        </a>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="switchTab('upcoming')">Upcoming</button>
+                        <button class="tab-btn" onclick="switchTab('past')">Past Trips</button>
+                        <button class="tab-btn" onclick="switchTab('cancelled')">Cancelled</button>
+                    </div>
+
+                    <!-- Upcoming Trips -->
+                    <div id="upcomingTab" class="tab-content active">
+                        <div class="trips-list" id="upcomingTrips">
+                            <!-- Trips will be loaded by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Past Trips -->
+                    <div id="pastTab" class="tab-content">
+                        <div class="trips-list" id="pastTrips">
+                            <!-- Past trips will be loaded by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Cancelled Trips -->
+                    <div id="cancelledTab" class="tab-content">
+                        <div class="trips-list" id="cancelledTrips">
+                            <!-- Cancelled trips will be loaded by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Learn More</h4>
+                    <a href="how-it-works.html">How it Works</a>
+                    <a href="#">Trust & Safety</a>
+                    <a href="#">Insurance</a>
+                    <a href="#">Help Center</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Rent</h4>
+                    <a href="browse.html">Browse Cars</a>
+                    <a href="#">Popular Cities</a>
+                    <a href="#">Airport Rentals</a>
+                    <a href="#">Business Travel</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Host</h4>
+                    <a href="host-dashboard.html">List Your Car</a>
+                    <a href="#">Host Resources</a>
+                    <a href="#">Earnings Calculator</a>
+                    <a href="#">Host Protection</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CarShare. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/guest-dashboard.js"></script>
+</body>
+</html>
